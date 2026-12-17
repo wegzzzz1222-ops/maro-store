@@ -146,7 +146,7 @@ body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #cartBtn{right:16px;top:14px;height:42px;padding:0 14px;font-size:11px;z-index:5}
 #rail{left:16px;right:16px;top:170px;height:10px;border-radius:5px}
 #rack{width:100%;height:100%}
-.g{top:154px;width:220px;height:228px;margin-left:-110px;perspective:700px}
+.g{top:154px;width:190px;height:197px;margin-left:-95px;perspective:700px}
 #cap{top:400px;font-size:12px}
 .pill{height:46px;padding:0 26px}
 #band{height:calc(42px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -304,14 +304,14 @@ var w=window.innerWidth,h=window.visualViewport?window.visualViewport.height:win
 var bandH=document.getElementById("band").offsetHeight||42;
 h=h-Math.max(0,bandH-42);
 var short=h<560;
-var slot=(w-40)/12,gw=Math.min(260,w*0.62,h*(short?0.34:0.40)*289/300),gh=gw*300/289;
-var railTop=short?Math.max(104,h*0.28):Math.max(148,h*0.235),gtop=railTop-16;
+var slot=w*0.077,gw=Math.min(215,w*0.415,h*(short?0.32:0.34)*289/300),gh=gw*300/289;
+var railTop=short?Math.max(104,h*0.28):Math.max(160,h*0.27),gtop=railTop-16;
 var bw=short?Math.min(300,w*0.5,Math.max(150,(h-215)*473/492)):Math.min(380,w*0.88,Math.max(220,(h-320)*473/492)),bh=bw*492/473;
 var btop=short?58:Math.max(96,(h-bh)/2-56);
-GEO={w:w,cx:w/2,slot:slot,open:slot*1.5,gw:gw,gh:gh,gtop:gtop,bw:bw,bh:bh,btop:btop,scale:gw/bw,dy:gtop-btop,stepX:72};
+GEO={w:w,cx:w/2,slot:slot,open:w*0.095,gw:gw,gh:gh,gtop:gtop,bw:bw,bh:bh,btop:btop,scale:gw/bw,dy:gtop-btop,stepX:72};
 rail.style.left="16px";rail.style.right="16px";rail.style.top=railTop+"px";
 cap.style.top=(gtop+gh+16)+"px";
-avail.style.top=(h-(short?104:148))+"px";
+avail.style.top=(short?h-104:Math.min(h-132,Math.max(h-190,gtop+gh+72)))+"px";
 [big,big2].forEach(function(el){el.style.width=bw+"px";el.style.height=bh+"px";el.style.marginLeft=(-bw/2)+"px";el.style.top=btop+"px";});
 var ay=btop+bh/2-26;prev.style.top=ay+"px";prev.style.left="10px";next.style.top=ay+"px";next.style.left=(w-62)+"px";
 info.style.top=(btop+bh+(short?10:16))+"px";
